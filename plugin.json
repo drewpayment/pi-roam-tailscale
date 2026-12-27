@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "drewpayment.tailscale",
+	"version": "0.1.0",
+	"title": "Tailscale",
+	"description": "A switch that forwards this Pi over your tailnet with tailscale serve, and allows its Tailscale host name while it is on.",
+	"icon": "public"
+}
