@@ -1,4 +1,4 @@
-# Tailscale for Pi Roam
+# Tailscale
 
 Reach your [Pi Roam](https://pi.dev) from your other devices over [Tailscale](https://tailscale.com), without a Radius
 account. A switch in the sidebar forwards Pi over your tailnet with `tailscale serve`, and a QR code puts Pi on your
