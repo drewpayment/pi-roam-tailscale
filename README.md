@@ -36,15 +36,17 @@ sudo tailscale set --operator=$USER
 
 ### On a machine without a screen
 
-The first sign-in needs a browser that reaches Pi, and the switch isn't on yet. Tunnel over SSH from your computer:
+The first sign-in needs a browser that reaches Pi, and the switch isn't on yet. With the plugin installed, turn the
+forward on by hand; the plugin sees it within 30 seconds and lets Pi answer there. On that machine:
 
 ```sh
-ssh -L 8799:127.0.0.1:8799 you@server   # leave it open
-pi-roam login --link                    # in that session: prints a one-time link
+tailscale serve --bg --https=8443 http://127.0.0.1:8799
+tailscale status --json | grep -m1 DNSName   # its name on your tailnet
+pi-roam login --link                         # a one-time link, for 10 minutes
 ```
 
-Open the link on your computer and turn the switch on; the tunnel is no longer needed. If your computer runs a Pi of its
-own on port 8799, tunnel from another port (`-L 8800:127.0.0.1:8799`) and change the port in the link to match.
+In the link, replace `http://127.0.0.1:8799` with `https://<that name>:8443` (without the name's last dot), and open it on
+a device connected to Tailscale. From then on the switch in the sidebar turns the forward.
 
 ## On a phone's Home Screen
 
